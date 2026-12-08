@@ -24,6 +24,10 @@ jobs:
           rm -rf _site
           mkdir -p _site
           unzip -q site.zip -d _site
+      - name: Apply the Amazon Associates tag
+        run: |
+          grep -rl 'PUT-YOUR-AMAZON-ASSOCIATES-TAG-HERE' _site | xargs -r sed -i 's/PUT-YOUR-AMAZON-ASSOCIATES-TAG-HERE/alfares02-21/g'
+          echo "links carrying the tag: $(grep -ro 'tag=alfares02-21' _site | wc -l)"
       - uses: actions/configure-pages@v5
         with:
           enablement: true
