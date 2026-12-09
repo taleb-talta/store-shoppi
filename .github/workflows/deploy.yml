@@ -28,6 +28,11 @@ jobs:
         run: |
           grep -rl 'PUT-YOUR-AMAZON-ASSOCIATES-TAG-HERE' _site | xargs -r sed -i 's/PUT-YOUR-AMAZON-ASSOCIATES-TAG-HERE/alfares02-21/g'
           echo "links carrying the tag: $(grep -ro 'tag=alfares02-21' _site | wc -l)"
+      - name: Ship the license and notice with the published site
+        run: |
+          cp LICENSE _site/LICENSE.txt
+          cp NOTICE.md _site/NOTICE.txt
+          ls -l _site/LICENSE.txt _site/NOTICE.txt
       - uses: actions/configure-pages@v5
         with:
           enablement: true
